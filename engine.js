@@ -116,7 +116,7 @@
   async function loadModeManifest(){
     if(modeManifest)return modeManifest;
     if(modeManifestPromise)return modeManifestPromise;
-    modeManifestPromise=readJson('./data/modes.json?v=1','CATALOGUE',{cache:'no-cache'}).then(({response,data})=>{
+    modeManifestPromise=readJson('./data/modes.json?v=2','CATALOGUE',{cache:'no-cache'}).then(({response,data})=>{
       if(!response.ok)throw new Error('mode manifest unavailable');
       for(const [id,meta] of Object.entries(data?.modes||{})){
         if(meta&&typeof meta==='object')MODES[id]=Object.assign(MODES[id]||{},meta);
@@ -129,7 +129,7 @@
   async function loadCatalogue(){
     if(catalogue)return catalogue;
     if(cataloguePromise)return cataloguePromise;
-    cataloguePromise=readJson('./data/catalogue.json?v=7.7.0','CATALOGUE',{timeout:12000,cache:'default'}).then(({response,data})=>{
+    cataloguePromise=readJson('./data/catalogue.json?v=7.8.0','CATALOGUE',{timeout:12000,cache:'default'}).then(({response,data})=>{
       if(!response.ok)throw new AppError('CATALOGUE_UNAVAILABLE','The song catalogue is unavailable. Try again in a moment.',response.status);
       if(!data?.modes)throw new AppError('CATALOGUE_INVALID','The song catalogue is invalid.');
       catalogue=data;return data;

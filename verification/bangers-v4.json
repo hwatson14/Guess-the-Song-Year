@@ -1,0 +1,1347 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-23",
+  "baseCommit": "c4d2bc7ca26acfc8b5401c6de67150e7eefb1d20",
+  "policy": "Retain all 103. Favour familiar choruses, pub and family singalongs, local favourites and broad era coverage. Reused release evidence lives on each master. Provider candidates remain unauditioned.",
+  "changes": [
+    {
+      "title": "Dancing in the Moonlight",
+      "artist": "Toploader",
+      "year": 2000,
+      "sourceUrl": "https://www.worldradiohistory.com/Archive-All-Music/Billboard/00s/2000/BB-2000-02-26.pdf#page=57",
+      "evidence": "Billboard, 26 February 2000, dates the Toploader release to 21 February. The prior decade list is not title-specific issue evidence.",
+      "songId": "song_7754b7381b1a895bb97d",
+      "previous": 1999
+    },
+    {
+      "title": "Summer Of '69",
+      "artist": "Bryan Adams",
+      "year": 1984,
+      "sourceUrl": "https://www.bryanadams.com/albums/",
+      "evidence": "Reckless track list, 1984. The 1993 match is later than the studio album.",
+      "songId": "song_92b34e6ce09531f5c080",
+      "previous": 1993
+    },
+    {
+      "title": "Since U Been Gone",
+      "artist": "Kelly Clarkson",
+      "year": 2004,
+      "sourceUrl": "https://music.apple.com/us/song/275765380",
+      "evidence": "Breakaway recording first issued in November 2004. Reject the unsupported 2003 match.",
+      "songId": "song_dc190df318407cf54c46",
+      "previous": 2003
+    },
+    {
+      "title": "Billie Jean",
+      "artist": "Michael Jackson",
+      "year": 1982,
+      "sourceUrl": "https://www.michaeljackson.com/albums/thriller/",
+      "evidence": "Thriller track 6, November 1982. The single followed in 1983.",
+      "songId": "song_2ca8e0f7c128b5ad0147",
+      "previous": 1983
+    },
+    {
+      "title": "Never Gonna Give You Up",
+      "artist": "Rick Astley",
+      "year": 1987,
+      "sourceUrl": "https://music.apple.com/us/song/1559885421",
+      "evidence": "Original single issued in July 1987. Preserve 1988 Greatest Hits depth with the Proclaimers.",
+      "songId": "song_5a314862a1730b005644",
+      "previous": 1988
+    },
+    {
+      "title": "Believe",
+      "artist": "Cher",
+      "year": 1998,
+      "sourceUrl": "https://music.apple.com/us/song/73273491",
+      "evidence": "Original Cher single issued in October 1998. US chart answer remains 1999.",
+      "songId": "song_bfd18f4df65dd097ffc1",
+      "previous": 1999
+    },
+    {
+      "title": "Closer",
+      "artist": "The Chainsmokers",
+      "year": 2016,
+      "sourceUrl": "https://music.apple.com/us/song/1691572000",
+      "evidence": "The Chainsmokers featuring Halsey. Release evidence for a previously chart-only record.",
+      "songId": "song_82bc91fe307d4fc0db3c",
+      "previous": null
+    },
+    {
+      "title": "good 4 u",
+      "artist": "Olivia Rodrigo",
+      "year": 2021,
+      "sourceUrl": "https://music.apple.com/us/song/1560735551",
+      "evidence": "SOUR recording first issued in May 2021. Existing answer retained.",
+      "songId": "song_78590bc6bd9d235d6067",
+      "previous": 2021
+    }
+  ],
+  "additions": [
+    {
+      "songId": "song_e716a1e409cdc55cae08",
+      "title": "Tutti Frutti",
+      "artist": "Little Richard",
+      "year": 1955
+    },
+    {
+      "songId": "song_73c4680f02ad1f7ca9e0",
+      "title": "Hound Dog",
+      "artist": "Elvis Presley",
+      "year": 1956
+    },
+    {
+      "songId": "song_451cabf70075c1c04a26",
+      "title": "Great Balls of Fire",
+      "artist": "Jerry Lee Lewis",
+      "year": 1957
+    },
+    {
+      "songId": "song_7e98125967a466b6c32a",
+      "title": "Jailhouse Rock",
+      "artist": "Elvis Presley",
+      "year": 1957
+    },
+    {
+      "songId": "song_301b0ffa39a238057f3a",
+      "title": "Johnny B Goode",
+      "artist": "Chuck Berry",
+      "year": 1958
+    },
+    {
+      "songId": "song_ef4cea4232b4e6f1abaa",
+      "title": "Hit the Road Jack",
+      "artist": "Ray Charles",
+      "year": 1961
+    },
+    {
+      "songId": "song_8afa00dd6d05b96b8960",
+      "title": "I Want to Hold Your Hand",
+      "artist": "The Beatles",
+      "year": 1963
+    },
+    {
+      "songId": "song_10cf777b3d15abccbb4e",
+      "title": "A Hard Day's Night",
+      "artist": "The Beatles",
+      "year": 1964
+    },
+    {
+      "songId": "song_221a2dad0945643f1276",
+      "title": "Downtown",
+      "artist": "Petula Clark",
+      "year": 1964
+    },
+    {
+      "songId": "song_012272d794ee9954cc68",
+      "title": "Oh Pretty Woman",
+      "artist": "Roy Orbison",
+      "year": 1964
+    },
+    {
+      "songId": "song_24b7f735c2cae85174a5",
+      "title": "(I Can’t Get No) Satisfaction",
+      "artist": "The Rolling Stones",
+      "year": 1965
+    },
+    {
+      "songId": "song_4b79a537911b5567ff27",
+      "title": "Help",
+      "artist": "The Beatles",
+      "year": 1965
+    },
+    {
+      "songId": "song_4bb9b3f6a5b26e45203e",
+      "title": "I Got You (I Feel Good)",
+      "artist": "James Brown",
+      "year": 1965
+    },
+    {
+      "songId": "song_24d3ee18c9f8a7a05c92",
+      "title": "I'm a Believer",
+      "artist": "The Monkees",
+      "year": 1966
+    },
+    {
+      "songId": "song_25552310e06efd60185a",
+      "title": "You Can't Hurry Love",
+      "artist": "The Supremes",
+      "year": 1966
+    },
+    {
+      "songId": "song_27b594cd88a2ef5db6c9",
+      "title": "Respect",
+      "artist": "Aretha Franklin",
+      "year": 1967
+    },
+    {
+      "title": "Build Me Up Buttercup",
+      "artist": "The Foundations",
+      "year": 1968,
+      "sourceUrl": "https://music.apple.com/us/album/build-me-up-buttercup-single/6830817117",
+      "evidence": "1968 single by The Foundations."
+    },
+    {
+      "songId": "song_6288cf763de4b323b2ef",
+      "title": "Hey Jude",
+      "artist": "The Beatles",
+      "year": 1968
+    },
+    {
+      "songId": "song_3e9d7371c7fa5e732e4c",
+      "title": "Bad Moon Rising",
+      "artist": "Creedence Clearwater Revival",
+      "year": 1969
+    },
+    {
+      "title": "I Want You Back",
+      "artist": "Jackson 5",
+      "year": 1969,
+      "sourceUrl": "https://music.apple.com/us/song/159292550",
+      "evidence": "1969 Jackson 5 single. Distinct from the Hoodoo Gurus title."
+    },
+    {
+      "songId": "song_59dc078ea4e90bdc7547",
+      "title": "Sugar, Sugar",
+      "artist": "The Archies",
+      "year": 1969
+    },
+    {
+      "songId": "song_1dc7cc8bf57c569e0203",
+      "title": "Suspicious Minds",
+      "artist": "Elvis Presley",
+      "year": 1969
+    },
+    {
+      "songId": "song_f87a032314d0a34c7a9f",
+      "title": "Lola",
+      "artist": "The Kinks",
+      "year": 1970
+    },
+    {
+      "songId": "song_8f38c17ba07c2d9907b7",
+      "title": "American Pie",
+      "artist": "Don McLean",
+      "year": 1971
+    },
+    {
+      "songId": "song_fc61890780c6227af8df",
+      "title": "Tiny Dancer",
+      "artist": "Elton John",
+      "year": 1971
+    },
+    {
+      "songId": "song_bf352e3d70bd48c366ed",
+      "title": "Lean on Me",
+      "artist": "Bill Withers",
+      "year": 1972
+    },
+    {
+      "songId": "song_09f821ac61e507f339a6",
+      "title": "Superstition",
+      "artist": "Stevie Wonder",
+      "year": 1972
+    },
+    {
+      "songId": "song_09a0f334a52f02e07f03",
+      "title": "Take It Easy",
+      "artist": "Eagles",
+      "year": 1972
+    },
+    {
+      "title": "Jolene",
+      "artist": "Dolly Parton",
+      "year": 1973,
+      "sourceUrl": "https://music.apple.com/us/song/1062400330",
+      "evidence": "Original single predates the 1974 album."
+    },
+    {
+      "title": "Piano Man",
+      "artist": "Billy Joel",
+      "year": 1973,
+      "sourceUrl": "https://www.billyjoel.com/music/piano-man/",
+      "evidence": "Title track on the November 1973 album."
+    },
+    {
+      "songId": "song_1e8fd4019b914ee94196",
+      "title": "Waterloo",
+      "artist": "ABBA",
+      "year": 1974
+    },
+    {
+      "songId": "song_2595dbd3cda5572f3b3b",
+      "title": "It's a Long Way to the Top (If You Wanna Rock 'n' Roll)",
+      "artist": "AC/DC",
+      "year": 1975
+    },
+    {
+      "songId": "song_36b4a6c7a2105ea49f3e",
+      "title": "Don't Go Breaking My Heart",
+      "artist": "Elton John and Kiki Dee",
+      "year": 1976
+    },
+    {
+      "songId": "song_9148f3ec2a1a04612d5e",
+      "title": "Fernando",
+      "artist": "ABBA",
+      "year": 1976
+    },
+    {
+      "songId": "song_ba2f8d0154df68e87793",
+      "title": "Hotel California",
+      "artist": "Eagles",
+      "year": 1976
+    },
+    {
+      "songId": "song_7db448335980dfc84d5c",
+      "title": "More Than a Feeling",
+      "artist": "Boston",
+      "year": 1976
+    },
+    {
+      "songId": "song_be776135ae1e956800d8",
+      "title": "The Boys Are Back in Town",
+      "artist": "Thin Lizzy",
+      "year": 1976
+    },
+    {
+      "title": "April Sun in Cuba",
+      "artist": "Dragon",
+      "year": 1977,
+      "sourceUrl": "https://music.apple.com/us/song/391068694",
+      "evidence": "Dragon recording issued in 1977."
+    },
+    {
+      "songId": "song_bc611b6e3442dc772b08",
+      "title": "Dreams",
+      "artist": "Fleetwood Mac",
+      "year": 1977
+    },
+    {
+      "songId": "song_06b358cbb08ce748c003",
+      "title": "How Deep Is Your Love",
+      "artist": "Bee Gees",
+      "year": 1977
+    },
+    {
+      "songId": "song_ed2db4bcb1d6b7a79cf6",
+      "title": "Heart Of Glass",
+      "artist": "Blondie",
+      "year": 1978
+    },
+    {
+      "songId": "song_e5db56082791d672cb45",
+      "title": "Roxanne",
+      "artist": "The Police",
+      "year": 1978
+    },
+    {
+      "songId": "song_9a2b3bee127bf74fab52",
+      "title": "The Gambler",
+      "artist": "Kenny Rogers",
+      "year": 1978
+    },
+    {
+      "songId": "song_8c93fdc9aed49f0101bf",
+      "title": "Y.M.C.A.",
+      "artist": "Village People",
+      "year": 1978
+    },
+    {
+      "songId": "song_d3476e5c55012091ec2c",
+      "title": "Crazy Little Thing Called Love",
+      "artist": "Queen",
+      "year": 1979
+    },
+    {
+      "songId": "song_b6dfd0f3550738a8dc89",
+      "title": "My Sharona",
+      "artist": "The Knack",
+      "year": 1979
+    },
+    {
+      "songId": "song_4bbeca521ee7daec21da",
+      "title": "We Are Family",
+      "artist": "Sister Sledge",
+      "year": 1979
+    },
+    {
+      "songId": "song_04638a1a85010fba6d56",
+      "title": "Back in Black",
+      "artist": "AC/DC",
+      "year": 1980
+    },
+    {
+      "songId": "song_209463a375023db29a97",
+      "title": "Celebration",
+      "artist": "Kool & The Gang",
+      "year": 1980
+    },
+    {
+      "songId": "song_183d3ed2a903e536cfcf",
+      "title": "The Boys Light Up",
+      "artist": "Australian Crawl",
+      "year": 1980
+    },
+    {
+      "songId": "song_e8962a8964e4888f49a6",
+      "title": "Don't You Want Me",
+      "artist": "The Human League",
+      "year": 1981
+    },
+    {
+      "songId": "song_40e1478a2bf623616a79",
+      "title": "I Love Rock 'N Roll",
+      "artist": "Joan Jett & The Blackhearts",
+      "year": 1981
+    },
+    {
+      "songId": "song_c998852156878890966d",
+      "title": "Jessie's Girl",
+      "artist": "Rick Springfield",
+      "year": 1981
+    },
+    {
+      "songId": "song_051e61aa849723da67d8",
+      "title": "Tainted Love",
+      "artist": "Soft Cell",
+      "year": 1981
+    },
+    {
+      "songId": "song_2ca8e0f7c128b5ad0147",
+      "title": "Billie Jean",
+      "artist": "Michael Jackson",
+      "year": 1982
+    },
+    {
+      "songId": "song_8dd620e47958bae6eebf",
+      "title": "Eye of the Tiger",
+      "artist": "Survivor",
+      "year": 1982
+    },
+    {
+      "songId": "song_38baac2b0cac6a80f497",
+      "title": "All Night Long (All Night)",
+      "artist": "Lionel Richie",
+      "year": 1983
+    },
+    {
+      "songId": "song_cc481d3d344d0a230ea3",
+      "title": "Karma Chameleon",
+      "artist": "Culture Club",
+      "year": 1983
+    },
+    {
+      "songId": "song_28fb9a4553542eb96374",
+      "title": "Red Red Wine",
+      "artist": "UB40",
+      "year": 1983
+    },
+    {
+      "songId": "song_2305a63b8f720bd2d23a",
+      "title": "Sweet Dreams (Are Made Of This)",
+      "artist": "Eurythmics",
+      "year": 1983
+    },
+    {
+      "songId": "song_6349d978336ced922667",
+      "title": "Dancing in the Dark",
+      "artist": "Bruce Springsteen",
+      "year": 1984
+    },
+    {
+      "songId": "song_511fbba96a6dacae5fef",
+      "title": "Like a Virgin",
+      "artist": "Madonna",
+      "year": 1984
+    },
+    {
+      "songId": "song_d922a7a96d46a950b70c",
+      "title": "Purple Rain",
+      "artist": "Prince",
+      "year": 1984
+    },
+    {
+      "songId": "song_92b34e6ce09531f5c080",
+      "title": "Summer Of '69",
+      "artist": "Bryan Adams",
+      "year": 1984
+    },
+    {
+      "songId": "song_dc01abdcad19ac705cdd",
+      "title": "Everybody Wants to Rule the World",
+      "artist": "Tears for Fears",
+      "year": 1985
+    },
+    {
+      "songId": "song_cfeb8c3e4e81231c3045",
+      "title": "Running Up That Hill",
+      "artist": "Kate Bush",
+      "year": 1985
+    },
+    {
+      "title": "Take on Me",
+      "artist": "a-ha",
+      "year": 1985,
+      "sourceUrl": "https://music.apple.com/us/song/380907765",
+      "evidence": "Alan Tarney production on Hunting High and Low. Use the 1985 hit re-recording, distinct from the 1984 issue.",
+      "versionSource": "https://www.staging.a-ha.com/news/a-has-take-on-me-video-now-available-in-4k",
+      "candidates": {
+        "spotify": "2WfaOiMkCvy7F5fcp2zZ8L",
+        "youtube": "HzdD8kbDzZA"
+      }
+    },
+    {
+      "title": "Working Class Man",
+      "artist": "Jimmy Barnes",
+      "year": 1985,
+      "sourceUrl": "https://music.apple.com/us/song/1626098252",
+      "evidence": "Original For the Working Class Man recording."
+    },
+    {
+      "songId": "song_12fddcb3b60ca3256ff3",
+      "title": "Don't Dream It's Over",
+      "artist": "Crowded House",
+      "year": 1986
+    },
+    {
+      "songId": "song_f6fa78cfee11209f165a",
+      "title": "True Colors",
+      "artist": "Cyndi Lauper",
+      "year": 1986
+    },
+    {
+      "songId": "song_d9f06353da86dd3fbda2",
+      "title": "Faith",
+      "artist": "George Michael",
+      "year": 1987
+    },
+    {
+      "songId": "song_4842bb101d0d1d22a665",
+      "title": "Heaven Is a Place on Earth",
+      "artist": "Belinda Carlisle",
+      "year": 1987
+    },
+    {
+      "songId": "song_1dcd0d0d6f475744740e",
+      "title": "I Still Haven't Found What I'm Looking For",
+      "artist": "U2",
+      "year": 1987
+    },
+    {
+      "songId": "song_98275822caadba3e7ad8",
+      "title": "Need You Tonight",
+      "artist": "INXS",
+      "year": 1987
+    },
+    {
+      "songId": "song_5a314862a1730b005644",
+      "title": "Never Gonna Give You Up",
+      "artist": "Rick Astley",
+      "year": 1987
+    },
+    {
+      "title": "Never Tear Us Apart",
+      "artist": "INXS",
+      "year": 1987,
+      "sourceUrl": "https://www.inxs.com/music/kick/",
+      "evidence": "Track 8 on Kick, issued in 1987 before the separate single."
+    },
+    {
+      "title": "Run to Paradise",
+      "artist": "Choirboys",
+      "year": 1987,
+      "sourceUrl": "https://music.apple.com/us/song/1614975980",
+      "evidence": "Original track from Big Bad Noise."
+    },
+    {
+      "songId": "song_f7af73a850c2eb464146",
+      "title": "What’s My Scene?",
+      "artist": "Hoodoo Gurus",
+      "year": 1987
+    },
+    {
+      "songId": "song_51363bfdec6b8ab34968",
+      "title": "With or Without You",
+      "artist": "U2",
+      "year": 1987
+    },
+    {
+      "title": "Better Be Home Soon",
+      "artist": "Crowded House",
+      "year": 1988,
+      "sourceUrl": "https://music.apple.com/us/song/715993674",
+      "evidence": "1988 recording, original date given by Apple Music."
+    },
+    {
+      "songId": "song_8c7380d10ebe5fb529db",
+      "title": "Eternal Flame",
+      "artist": "The Bangles",
+      "year": 1988
+    },
+    {
+      "songId": "song_4700aa6ad83ca52becb0",
+      "title": "Fast Car",
+      "artist": "Tracy Chapman",
+      "year": 1988
+    },
+    {
+      "songId": "song_a5bf017dc3300a4f0f3c",
+      "title": "Kokomo",
+      "artist": "The Beach Boys",
+      "year": 1988
+    },
+    {
+      "songId": "song_97a70b55163eccf110a6",
+      "title": "If I Could Turn Back Time",
+      "artist": "Cher",
+      "year": 1989
+    },
+    {
+      "songId": "song_a93d6d3846b27f71b1ad",
+      "title": "Ice Ice Baby",
+      "artist": "Vanilla Ice",
+      "year": 1990
+    },
+    {
+      "songId": "song_acf2eb8680fbd195c10c",
+      "title": "Nothing Compares 2 U",
+      "artist": "Sinéad O’Connor",
+      "year": 1990
+    },
+    {
+      "songId": "song_0b433d5b0246eadad910",
+      "title": "(Everything I Do) I Do It for You",
+      "artist": "Bryan Adams",
+      "year": 1991
+    },
+    {
+      "songId": "song_287476e6e56fe3e77db6",
+      "title": "Losing My Religion",
+      "artist": "R.E.M.",
+      "year": 1991
+    },
+    {
+      "songId": "song_befe80544a068d1c9fb8",
+      "title": "Smells Like Teen Spirit",
+      "artist": "Nirvana",
+      "year": 1991
+    },
+    {
+      "songId": "song_072e76b7d8f9e86211a4",
+      "title": "Under the Bridge",
+      "artist": "Red Hot Chili Peppers",
+      "year": 1991
+    },
+    {
+      "title": "Creep",
+      "artist": "Radiohead",
+      "year": 1992,
+      "sourceUrl": "https://music.apple.com/us/song/1097862231",
+      "evidence": "First single in 1992 ahead of Pablo Honey."
+    },
+    {
+      "songId": "song_869b73d446042a9936d7",
+      "title": "I Will Always Love You",
+      "artist": "Whitney Houston",
+      "year": 1992
+    },
+    {
+      "songId": "song_f3fc8f2fde7f59cf057a",
+      "title": "I'd Do Anything for Love (But I Won't Do That)",
+      "artist": "Meat Loaf",
+      "year": 1993
+    },
+    {
+      "songId": "song_e7f7d5e0d1a383eb9e3b",
+      "title": "Linger",
+      "artist": "The Cranberries",
+      "year": 1993
+    },
+    {
+      "songId": "song_5086d8cd63b075e5b3ba",
+      "title": "The Sign",
+      "artist": "Ace of Base",
+      "year": 1993
+    },
+    {
+      "songId": "song_02679ef47f0c616f1736",
+      "title": "Basket Case",
+      "artist": "Green Day",
+      "year": 1994
+    },
+    {
+      "songId": "song_69a73240336880993b4a",
+      "title": "Tomorrow",
+      "artist": "Silverchair",
+      "year": 1994
+    },
+    {
+      "songId": "song_b94a714f20f8b7ddf72d",
+      "title": "Back for Good",
+      "artist": "Take That",
+      "year": 1995
+    },
+    {
+      "songId": "song_12ffb9dc1e901f20a92b",
+      "title": "Gangsta's Paradise",
+      "artist": "Coolio feat. L.V.",
+      "year": 1995
+    },
+    {
+      "songId": "song_c0be0156996bddfef9e8",
+      "title": "I Want You",
+      "artist": "Savage Garden",
+      "year": 1996
+    },
+    {
+      "songId": "song_b20dd97f6ad56d63527d",
+      "title": "Killing Me Softly",
+      "artist": "Fugees",
+      "year": 1996
+    },
+    {
+      "title": "Angels",
+      "artist": "Robbie Williams",
+      "year": 1997,
+      "sourceUrl": "https://music.apple.com/us/song/727506102",
+      "evidence": "1997 Life Thru a Lens recording."
+    },
+    {
+      "songId": "song_4d32c1ed8ede118c3258",
+      "title": "Good Riddance (Time of Your Life)",
+      "artist": "Green Day",
+      "year": 1997
+    },
+    {
+      "songId": "song_233d122367242ea10ec0",
+      "title": "That Don't Impress Me Much",
+      "artist": "Shania Twain",
+      "year": 1997
+    },
+    {
+      "songId": "song_ac9a83675c3db8a0cadb",
+      "title": "Torn",
+      "artist": "Natalie Imbruglia",
+      "year": 1997
+    },
+    {
+      "songId": "song_17646e5fd8ef794edff2",
+      "title": "Truly Madly Deeply",
+      "artist": "Savage Garden",
+      "year": 1997
+    },
+    {
+      "songId": "song_69e2630e41a19a195919",
+      "title": "Tubthumping",
+      "artist": "Chumbawamba",
+      "year": 1997
+    },
+    {
+      "songId": "song_bfd18f4df65dd097ffc1",
+      "title": "Believe",
+      "artist": "Cher",
+      "year": 1998
+    },
+    {
+      "songId": "song_23d5d7286ff6aa85a5ae",
+      "title": "Closing Time",
+      "artist": "Semisonic",
+      "year": 1998
+    },
+    {
+      "songId": "song_e3647be8cd46d4af0988",
+      "title": "Iris",
+      "artist": "Goo Goo Dolls",
+      "year": 1998
+    },
+    {
+      "songId": "song_5753a695348e0f87b1e1",
+      "title": "Genie in a Bottle",
+      "artist": "Christina Aguilera",
+      "year": 1999
+    },
+    {
+      "songId": "song_7f4480ae8ad4a467b5c4",
+      "title": "I Try",
+      "artist": "Macy Gray",
+      "year": 1999
+    },
+    {
+      "songId": "song_58cabf45d75591c81d74",
+      "title": "These Days",
+      "artist": "Powderfinger",
+      "year": 1999
+    },
+    {
+      "songId": "song_cddf0327c4c567a5fded",
+      "title": "Beautiful Day",
+      "artist": "U2",
+      "year": 2000
+    },
+    {
+      "songId": "song_5b6d8cd7232dedbe9843",
+      "title": "It Wasn't Me",
+      "artist": "Shaggy",
+      "year": 2000
+    },
+    {
+      "songId": "song_5de0ecada23eb768221c",
+      "title": "My Happiness",
+      "artist": "Powderfinger",
+      "year": 2000
+    },
+    {
+      "songId": "song_0a09786f8c507ac7d72e",
+      "title": "Oops!... I Did It Again",
+      "artist": "Britney Spears",
+      "year": 2000
+    },
+    {
+      "songId": "song_93c400cee06735fc034f",
+      "title": "Yellow",
+      "artist": "Coldplay",
+      "year": 2000
+    },
+    {
+      "songId": "song_489618221856624eb3dd",
+      "title": "Drops of Jupiter",
+      "artist": "Train",
+      "year": 2001
+    },
+    {
+      "songId": "song_aa6c1610f79a8c9d21b1",
+      "title": "How You Remind Me",
+      "artist": "Nickelback",
+      "year": 2001
+    },
+    {
+      "songId": "song_4b5326447a6898698d29",
+      "title": "The Middle",
+      "artist": "Jimmy Eat World",
+      "year": 2001
+    },
+    {
+      "songId": "song_16ab047b2ac9021a4b3f",
+      "title": "Whenever, Wherever",
+      "artist": "Shakira",
+      "year": 2001
+    },
+    {
+      "songId": "song_e2349282cc4a8c7d856b",
+      "title": "Beautiful",
+      "artist": "Christina Aguilera",
+      "year": 2002
+    },
+    {
+      "songId": "song_b91ddb96e9013c3c47b2",
+      "title": "Lose Yourself",
+      "artist": "Eminem",
+      "year": 2002
+    },
+    {
+      "songId": "song_32465c5ea0380b32649d",
+      "title": "This Love",
+      "artist": "Maroon 5",
+      "year": 2002
+    },
+    {
+      "songId": "song_6fccd7951213cb182674",
+      "title": "Are You Gonna Be My Girl",
+      "artist": "Jet",
+      "year": 2003
+    },
+    {
+      "songId": "song_9457cfc37ead5b7278fb",
+      "title": "Numb",
+      "artist": "Linkin Park",
+      "year": 2003
+    },
+    {
+      "songId": "song_ab127749b40c3ce9ad4f",
+      "title": "Seven Nation Army",
+      "artist": "The White Stripes",
+      "year": 2003
+    },
+    {
+      "songId": "song_bbc9a4bd4539cafd0010",
+      "title": "The Reason",
+      "artist": "Hoobastank",
+      "year": 2003
+    },
+    {
+      "songId": "song_c3c29a62316a4d26e2f4",
+      "title": "American Idiot",
+      "artist": "Green Day",
+      "year": 2004
+    },
+    {
+      "songId": "song_53f9bff6f0af199e3257",
+      "title": "Boulevard of Broken Dreams",
+      "artist": "Green Day",
+      "year": 2004
+    },
+    {
+      "songId": "song_7dc14ba66a49b277e210",
+      "title": "Hollaback Girl",
+      "artist": "Gwen Stefani",
+      "year": 2004
+    },
+    {
+      "songId": "song_f267844476cb04de4565",
+      "title": "My Happy Ending",
+      "artist": "Avril Lavigne",
+      "year": 2004
+    },
+    {
+      "songId": "song_dc190df318407cf54c46",
+      "title": "Since U Been Gone",
+      "artist": "Kelly Clarkson",
+      "year": 2004
+    },
+    {
+      "songId": "song_d50929520c4872652aa0",
+      "title": "Somebody Told Me",
+      "artist": "The Killers",
+      "year": 2004
+    },
+    {
+      "songId": "song_8669852bf99e0244e1e7",
+      "title": "Don't Cha",
+      "artist": "The Pussycat Dolls",
+      "year": 2005
+    },
+    {
+      "songId": "song_d17b654d5dc9e8ea6d30",
+      "title": "Fix You",
+      "artist": "Coldplay",
+      "year": 2005
+    },
+    {
+      "songId": "song_95a863d3ad1dc8994f0e",
+      "title": "Chasing Cars",
+      "artist": "Snow Patrol",
+      "year": 2006
+    },
+    {
+      "songId": "song_5499afe854245b718bf4",
+      "title": "Crazy",
+      "artist": "Gnarls Barkley",
+      "year": 2006
+    },
+    {
+      "songId": "song_8987164d65ab66e0c1f9",
+      "title": "Irreplaceable",
+      "artist": "Beyoncé",
+      "year": 2006
+    },
+    {
+      "songId": "song_7220767bfa537f0ef992",
+      "title": "Rehab",
+      "artist": "Amy Winehouse",
+      "year": 2006
+    },
+    {
+      "songId": "song_92399d16cbfd5eee720a",
+      "title": "Welcome to the Black Parade",
+      "artist": "My Chemical Romance",
+      "year": 2006
+    },
+    {
+      "songId": "song_81d2187d88e3994310d4",
+      "title": "Bleeding Love",
+      "artist": "Leona Lewis",
+      "year": 2007
+    },
+    {
+      "songId": "song_8529bcac471c8e9ea237",
+      "title": "No One",
+      "artist": "Alicia Keys",
+      "year": 2007
+    },
+    {
+      "songId": "song_db378fc86649c48b85f2",
+      "title": "Straight Lines",
+      "artist": "Silverchair",
+      "year": 2007
+    },
+    {
+      "songId": "song_a23b9401ca4af87bf317",
+      "title": "I Kissed a Girl",
+      "artist": "Katy Perry",
+      "year": 2008
+    },
+    {
+      "songId": "song_718fdddabd1f3fe03650",
+      "title": "Just Dance",
+      "artist": "Lady Gaga",
+      "year": 2008
+    },
+    {
+      "songId": "song_accfba1bbbce3661d256",
+      "title": "Use Somebody",
+      "artist": "Kings of Leon",
+      "year": 2008
+    },
+    {
+      "songId": "song_97bb3dde54bf3e6b5e87",
+      "title": "Walking on a Dream",
+      "artist": "Empire of the Sun",
+      "year": 2008
+    },
+    {
+      "songId": "song_d251c59a517dcaaa4865",
+      "title": "Fireflies",
+      "artist": "Owl City",
+      "year": 2009
+    },
+    {
+      "songId": "song_a659ab17c2ca514ac7db",
+      "title": "Hey Soul Sister",
+      "artist": "Train",
+      "year": 2009
+    },
+    {
+      "songId": "song_f81b29b0b12df071eccf",
+      "title": "Tik Tok",
+      "artist": "Kesha",
+      "year": 2009
+    },
+    {
+      "songId": "song_f6c974bede1f28f780cf",
+      "title": "Baby",
+      "artist": "Justin Bieber",
+      "year": 2010
+    },
+    {
+      "songId": "song_e6d18230e9132990ec72",
+      "title": "California Gurls",
+      "artist": "Katy Perry",
+      "year": 2010
+    },
+    {
+      "songId": "song_2b327ab609cb42c1e632",
+      "title": "Dynamite",
+      "artist": "Taio Cruz",
+      "year": 2010
+    },
+    {
+      "songId": "song_a505474576c660098b31",
+      "title": "Grenade",
+      "artist": "Bruno Mars",
+      "year": 2010
+    },
+    {
+      "songId": "song_07e34483ac985f87b071",
+      "title": "Just the Way You Are",
+      "artist": "Bruno Mars",
+      "year": 2010
+    },
+    {
+      "songId": "song_caf19c65d5dfd12902ed",
+      "title": "Love the Way You Lie",
+      "artist": "Eminem",
+      "year": 2010
+    },
+    {
+      "songId": "song_b1851895cf1a9c41f96d",
+      "title": "Only Girl (In the World)",
+      "artist": "Rihanna",
+      "year": 2010
+    },
+    {
+      "songId": "song_62af77ee5cc2d5437b81",
+      "title": "Super Bass",
+      "artist": "Nicki Minaj",
+      "year": 2010
+    },
+    {
+      "songId": "song_57dde36919ecb3335b0d",
+      "title": "Moves Like Jagger",
+      "artist": "Maroon 5",
+      "year": 2011
+    },
+    {
+      "songId": "song_1201a3de0fc5cbf4cab4",
+      "title": "Somebody That I Used to Know",
+      "artist": "Gotye feat. Kimbra",
+      "year": 2011
+    },
+    {
+      "songId": "song_f3a91c3a0fa99e2df1b9",
+      "title": "Someone Like You",
+      "artist": "Adele",
+      "year": 2011
+    },
+    {
+      "songId": "song_0019333e2117240ceee1",
+      "title": "What Makes You Beautiful",
+      "artist": "One Direction",
+      "year": 2011
+    },
+    {
+      "songId": "song_bca95bfb3a30c19a681f",
+      "title": "Diamonds",
+      "artist": "Rihanna",
+      "year": 2012
+    },
+    {
+      "songId": "song_9b3a191359bde3012664",
+      "title": "Ho Hey",
+      "artist": "The Lumineers",
+      "year": 2012
+    },
+    {
+      "songId": "song_fe09c54d2c43419686a3",
+      "title": "Just Give Me a Reason",
+      "artist": "P!nk feat. Nate Ruess",
+      "year": 2012
+    },
+    {
+      "songId": "song_7cef6a9a2cf69bacd46c",
+      "title": "Let Her Go",
+      "artist": "Passenger",
+      "year": 2012
+    },
+    {
+      "songId": "song_6ceefc8d8a7ea4110a09",
+      "title": "Locked Out of Heaven",
+      "artist": "Bruno Mars",
+      "year": 2012
+    },
+    {
+      "songId": "song_1b7390892d206e5acf09",
+      "title": "Starships",
+      "artist": "Nicki Minaj",
+      "year": 2012
+    },
+    {
+      "songId": "song_4d7689f9d07e8e588c37",
+      "title": "We Are Never Ever Getting Back Together",
+      "artist": "Taylor Swift",
+      "year": 2012
+    },
+    {
+      "songId": "song_8bbfc162fc3a927fb086",
+      "title": "Counting Stars",
+      "artist": "OneRepublic",
+      "year": 2013
+    },
+    {
+      "title": "Riptide",
+      "artist": "Vance Joy",
+      "year": 2013,
+      "sourceUrl": "https://music.apple.com/us/song/1798173567",
+      "evidence": "Original 2013 release, before the 2014 album."
+    },
+    {
+      "songId": "song_e3cc890429e257dfd73f",
+      "title": "Roar",
+      "artist": "Katy Perry",
+      "year": 2013
+    },
+    {
+      "songId": "song_1d75f6fd5bd91c1398db",
+      "title": "Take Me to Church",
+      "artist": "Hozier",
+      "year": 2013
+    },
+    {
+      "songId": "song_df5ccb7ad04e139fc884",
+      "title": "Wrecking Ball",
+      "artist": "Miley Cyrus",
+      "year": 2013
+    },
+    {
+      "songId": "song_8302733d8a099574bc4e",
+      "title": "All About That Bass",
+      "artist": "Meghan Trainor",
+      "year": 2014
+    },
+    {
+      "songId": "song_b23ecda9b388b9d0e237",
+      "title": "Blank Space",
+      "artist": "Taylor Swift",
+      "year": 2014
+    },
+    {
+      "songId": "song_dba30798e7efa52ba18d",
+      "title": "Chandelier",
+      "artist": "Sia",
+      "year": 2014
+    },
+    {
+      "songId": "song_2fef4be6e3f27790a2e9",
+      "title": "Stay with Me",
+      "artist": "Sam Smith",
+      "year": 2014
+    },
+    {
+      "songId": "song_1e644ff466ef4b58d1b8",
+      "title": "Thinking Out Loud",
+      "artist": "Ed Sheeran",
+      "year": 2014
+    },
+    {
+      "songId": "song_ea5811a8178b26bcdfcf",
+      "title": "Can't Feel My Face",
+      "artist": "The Weeknd",
+      "year": 2015
+    },
+    {
+      "songId": "song_bd7ba722d471913a88a2",
+      "title": "Cheap Thrills",
+      "artist": "Sia",
+      "year": 2015
+    },
+    {
+      "songId": "song_a20c01752781a70d5864",
+      "title": "Hello",
+      "artist": "Adele",
+      "year": 2015
+    },
+    {
+      "songId": "song_9fef8d953d6288f02581",
+      "title": "Love Yourself",
+      "artist": "Justin Bieber",
+      "year": 2015
+    },
+    {
+      "songId": "song_219bc18429fdd0a3dea8",
+      "title": "Stressed Out",
+      "artist": "Twenty One Pilots",
+      "year": 2015
+    },
+    {
+      "songId": "song_b62855901dd5bd83e8e5",
+      "title": "24K Magic",
+      "artist": "Bruno Mars",
+      "year": 2016
+    },
+    {
+      "songId": "song_82bc91fe307d4fc0db3c",
+      "title": "Closer",
+      "artist": "The Chainsmokers",
+      "year": 2016
+    },
+    {
+      "songId": "song_8788bc8c23836a715b6a",
+      "title": "Havana",
+      "artist": "Camila Cabello",
+      "year": 2017
+    },
+    {
+      "songId": "song_58295ac7ff1faad8db02",
+      "title": "New Rules",
+      "artist": "Dua Lipa",
+      "year": 2017
+    },
+    {
+      "songId": "song_abb87440236a10f7c2a4",
+      "title": "Perfect",
+      "artist": "Ed Sheeran",
+      "year": 2017
+    },
+    {
+      "songId": "song_2c10290148f0f5451cf1",
+      "title": "Shape of You",
+      "artist": "Ed Sheeran",
+      "year": 2017
+    },
+    {
+      "songId": "song_4e2402922a1d6eca14d7",
+      "title": "Shallow",
+      "artist": "Lady Gaga",
+      "year": 2018
+    },
+    {
+      "songId": "song_b6d1b5f2aea9fca16e4f",
+      "title": "Someone You Loved",
+      "artist": "Lewis Capaldi",
+      "year": 2018
+    },
+    {
+      "songId": "song_50c7f108c4e14339ef58",
+      "title": "Circles",
+      "artist": "Post Malone",
+      "year": 2019
+    },
+    {
+      "songId": "song_2b50dacdd331555a3cf7",
+      "title": "Dance Monkey",
+      "artist": "Tones and I",
+      "year": 2019
+    },
+    {
+      "songId": "song_cba2f047e907a8b3a4b3",
+      "title": "Memories",
+      "artist": "Maroon 5",
+      "year": 2019
+    },
+    {
+      "songId": "song_2b64eba8989456d4769e",
+      "title": "Señorita",
+      "artist": "Shawn Mendes",
+      "year": 2019
+    },
+    {
+      "songId": "song_9ae6f0c273315cddb4be",
+      "title": "Heat Waves",
+      "artist": "Glass Animals",
+      "year": 2020
+    },
+    {
+      "songId": "song_9284902e41261c83af2a",
+      "title": "Save Your Tears",
+      "artist": "The Weeknd",
+      "year": 2020
+    },
+    {
+      "songId": "song_f399ed5bcc9f5a673c69",
+      "title": "Bad Habits",
+      "artist": "Ed Sheeran",
+      "year": 2021
+    },
+    {
+      "songId": "song_4d52a949cb3e42532472",
+      "title": "Easy On Me",
+      "artist": "Adele",
+      "year": 2021
+    },
+    {
+      "songId": "song_51be62f16039f0b96812",
+      "title": "Stay",
+      "artist": "The Kid LAROI",
+      "year": 2021
+    },
+    {
+      "songId": "song_1233703c56ca9db918a4",
+      "title": "drivers license",
+      "artist": "Olivia Rodrigo",
+      "year": 2021
+    },
+    {
+      "songId": "song_78590bc6bd9d235d6067",
+      "title": "good 4 u",
+      "artist": "Olivia Rodrigo",
+      "year": 2021
+    },
+    {
+      "songId": "song_8b13050180fcf0079a76",
+      "title": "About Damn Time",
+      "artist": "Lizzo",
+      "year": 2022
+    },
+    {
+      "songId": "song_84e46b5e3760f67108df",
+      "title": "As It Was",
+      "artist": "Harry Styles",
+      "year": 2022
+    }
+  ],
+  "greatestBackfill": "song_9c2ddc6439c5533a8fdd",
+  "held": [
+    "Walking on Sunshine",
+    "Low"
+  ]
+}

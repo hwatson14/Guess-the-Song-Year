@@ -39,9 +39,10 @@ for(const [mode,r] of Object.entries(reports)){
   else if(mode==='bangers'){
     const bangersLedger=JSON.parse(fs.readFileSync('verification/bangers-v3-implementation.json','utf8'));
     assert.equal(manifest.modes[mode]?.status,'preview','New Bangers is explicitly evidence-gated Preview');
-    assert.equal(r.songs,bangersLedger.included.length+1,'Bangers must retain original V3 entries plus the sourced Icona Pop request');
-    assert.equal(r.coverage,new Set([...bangersLedger.included.map(x=>x.answerYear),2012]).size,
-      'Bangers coverage must match its own V3 ledger, not the historical cleanup baseline');
+    const v4=JSON.parse(fs.readFileSync('verification/bangers-v4.json','utf8'));
+    assert.equal(r.songs,bangersLedger.included.length+1+v4.additions.length,'Preserve V3, Icona Pop and the reviewed additions');
+    assert.equal(r.coverage,new Set([...bangersLedger.included.map(x=>v4.changes.find(c=>c.songId===x.songId)?.year??x.answerYear),2012,...v4.additions.map(x=>x.year)]).size,
+      'Bangers coverage must match the combined V3 and V4 ledgers, not the historical cleanup baseline');
   }else{
     assert.equal(manifest.modes[mode]?.status,'building',`${mode}: only declared building modes may be absent from the historical cleanup baseline`);
     assert.equal(r.coverage,0,`${mode}: new building mode unexpectedly contains production rows`);

@@ -48,10 +48,24 @@
   }
   function placementLockCopy(){if(pendingSlot===null)return 'Lock placement';const years=[...(activeTeam().timeline||[])].map(Number).filter(Number.isFinite).sort((a,b)=>a-b),slot=placementBoundarySlot(years,pendingSlot),label=placementLabel(years,slot);return `Lock placement ${label.charAt(0).toLowerCase()}${label.slice(1)}`}
   function selectedRange(){const settings=match?.settings||cfg;return P.normalizeYearRange(settings.minYear,settings.maxYear)}
-  function rangeStats(id=cfg.mode){const range=selectedRange();return {...P.rangeStats(modeReport(id),range.minYear,range.maxYear),eligibleCards:virtualCardsForMode(id).length}}
+  function rangeStats(id=cfg.mode){const range=selectedRange();return P.rangeStats(modeReport(id),range.minYear,range.maxYear)}
   function yearHasAvailableSong(year){const report=modeReport(modeId());if(!(report.years||[]).includes(Number(year)))return false;if(report.repeatPolicy==='fixed')return true;const keys=report.yearSongKeys?.[year]||report.yearSongKeys?.[String(year)]||[],legacy=report.songLegacyKeys?.[year]||report.songLegacyKeys?.[String(year)]||{};return keys.some(k=>!(match?.used||[]).includes(k)&&!(legacy[k]||[]).some(alias=>(match?.used||[]).includes(alias)))}
   function rangeHasAvailableSong(){const report=modeReport(modeId());if(report.repeatPolicy==='fixed')return true;return rangeStats(modeId()).years.some(year=>yearHasAvailableSong(year))}
-  function virtualCardsForMode(id=modeId()){const r=selectedRange(),years=new Set((modeReport(id).years||[]).filter(y=>y>=r.minYear&&y<=r.maxYear)),all=Array.from({length:308},(_,i)=>i+1);return years.size?all.filter(cardId=>years.has(E.cardYear(cardId))&&P.yearInRange(E.cardYear(cardId),r)):[]}
+  // A single representative card ID per virtual year keeps old saves compatible.
+  // Local printed-card corrections belong to physical scans only.
+  function virtualYear(id){return (E.baseCardYear||E.cardYear)(id)}
+  function virtualCardsForMode(id=modeId()){
+    const years=new Set(rangeStats(id).years),cards=new Map();
+    for(let cardId=1;cardId<=308;cardId++){
+      const year=virtualYear(cardId);
+      if(years.has(year)&&!cards.has(year))cards.set(year,cardId);
+    }
+    return cards;
+  }
+  function drawTicket(cards,excluded){
+    const pool=P.virtualTickets(modeReport(),cards.keys(),excluded);
+    return pool.length?pool[Math.floor(Math.random()*pool.length)]:null;
+  }
   function toast(msg){clearTimeout(toastTimer);toastEl.textContent=msg;toastEl.classList.add('on');toastTimer=setTimeout(()=>toastEl.classList.remove('on'),4200)}
   function errorText(err){return err?.message||String(err||'Something went wrong.')}
   function syncCurrent(){if(!match)return;match.current=current;match.placementResult=placementResult;saveMatch()}
@@ -80,26 +94,46 @@
 
   function takeVirtualCardId(){
     if(!match)return null;
-    const refill=()=>{const cards=virtualCardsForMode(modeId()).filter(id=>P.yearInRange(E.cardYear(id),match.settings||cfg)&&yearHasAvailableSong(E.cardYear(id)));match.virtualDeck=shuffle(cards);match.virtualPos=0};
-    if(!Array.isArray(match.virtualDeck))refill();
-    for(let pass=0;pass<2;pass++){
-      while(match.virtualPos<match.virtualDeck.length){const id=match.virtualDeck[match.virtualPos++],year=E.cardYear(id);if(P.yearInRange(year,match.settings||cfg)&&yearHasAvailableSong(year))return id}
-      if(pass===0)refill();
+    const cards=virtualCardsForMode();
+    if(!cards.size)return null;
+    if(!match.songWeighted){
+      // Replace only the undealt part of legacy games. Keep scores, songs,
+      // pending cards and the last physical ID until the next actual deal.
+      match.virtualDeck=[];match.virtualPos=0;match.songWeighted=true;
+      if(modeReport().repeatPolicy==='fixed'){
+        match.virtualDeck=shuffle(P.virtualTickets(modeReport(),cards.keys(),match.used).map(t=>cards.get(t.year)));
+      }
     }
-    return null;
+    if(modeReport().repeatPolicy==='fixed'){
+      if(match.virtualPos>=match.virtualDeck.length){
+        const last=match.virtualDeck.at(-1),deck=shuffle([...cards.values()]);
+        if(deck.length>1&&deck[0]===last){
+          const other=1+Math.floor(Math.random()*(deck.length-1));
+          [deck[0],deck[other]]=[deck[other],deck[0]];
+        }
+        match.virtualDeck=deck;match.virtualPos=0;
+      }
+      return match.virtualDeck[match.virtualPos++];
+    }
+    const ticket=drawTicket(cards,match.used);
+    if(!ticket)return null;
+    const id=cards.get(ticket.year);
+    match.loadingSongKey=ticket.key;
+    match.virtualDeck[match.virtualPos++]=id;
+    return id;
   }
 
   function ensureVirtualStarters(){
     if(cfg.playMode!=='virtual'||!match)return;
-    const starterCards=shuffle(virtualCardsForMode(modeId()));
-    match.virtualDeck=Array.isArray(match.virtualDeck)&&match.virtualDeck.length?match.virtualDeck:shuffle(starterCards);
-    match.virtualPos=Math.max(0,Number(match.virtualPos)||0);
+    const cards=virtualCardsForMode();
+    const starters=shuffle(P.virtualTickets(modeReport(),cards.keys()));
+    let pos=0;
     for(const team of match.teams||[]){
       team.timeline=Array.isArray(team.timeline)?team.timeline.map(Number).filter(Number.isFinite):[];
-      if(!team.timeline.length){
-        const id=starterCards.length?starterCards[(match.teams.indexOf(team))%starterCards.length]:null,year=E.cardYear(id);
-        if(year){team.timeline=[year];team.starterCardId=id;team.starterYear=year}
-      }else if(!Number.isFinite(Number(team.starterYear))){
+      if(!team.timeline.length&&starters.length){
+        const {year}=starters[pos++%starters.length];
+        team.timeline=[year];team.starterCardId=cards.get(year);team.starterYear=year;
+      }else if(team.timeline.length&&!Number.isFinite(Number(team.starterYear))){
         team.starterYear=team.timeline[0];
       }
     }
@@ -168,7 +202,9 @@
 
   function setupScreen(){
     const report=modeReport(cfg.mode),info=modeInfo(cfg.mode);
-    const rs={...rangeStats(cfg.mode),eligibleCards:virtualCardsForMode(cfg.mode).length},target=cfg.victory==='10'?cfg.teams*9+1:0;
+    const rs=rangeStats(cfg.mode),target=cfg.victory==='10'?cfg.teams*9+1:0;
+    const cardLabel=cfg.playMode==='virtual'?rs.years.length+' years':
+      Array.from({length:308},(_,i)=>E.cardYear(i+1)).filter(y=>rs.years.includes(y)).length+' cards';
     const rangeWarning=report.repeatPolicy!=='fixed'&&target&&rs.songs<target?`Only ${rs.songs} usable songs for a ${target}-card target; the game may end before a winner.`:'';
     const modeOptions=Object.entries(E.MODES||{}).map(([id,m])=>{const r=modeReport(id);return `<option value="${esc(id)}" ${cfg.mode===id?'selected':''} ${r.selectable===false?'disabled':''}>${esc(m.name)} — ${esc(r.statusLabel)} · ${esc(songCountLabel(r.songs))} · ${esc(r.coverageLabel)}</option>`}).join('');
     return `${topLine(false)}
@@ -183,7 +219,7 @@
           <div class="option-head"><h3>2. Play style</h3><span>${cfg.playMode==='physical'?'QR cards + camera':'Fully in-app timeline'}</span></div>
           <div class="choice-row"><button class="choice ${cfg.playMode==='physical'?'on':''}" data-play="physical">Real cards<small>Scan each QR card</small></button><button class="choice ${cfg.playMode==='virtual'?'on':''}" data-play="virtual">Virtual<small>Starter year + app dealt cards</small></button></div>
         </section>
-        <section class="card option-card range-card"><div class="option-head"><h3>Year range</h3><span>${rs.eligibleCards} cards · ${rs.songs} songs</span></div><div class="range-values"><b>${cfg.minYear}</b><b>${cfg.maxYear}</b></div><div class="range-wrap"><input type="range" data-range="min" min="${P.GAME_YEAR_MIN}" max="${P.GAME_YEAR_MAX}" value="${cfg.minYear}" aria-label="Earliest year"><input type="range" data-range="max" min="${P.GAME_YEAR_MIN}" max="${P.GAME_YEAR_MAX}" value="${cfg.maxYear}" aria-label="Latest year"></div>${rangeWarning?`<small class="range-warning">${esc(rangeWarning)}</small>`:''}</section>
+        <section class="card option-card range-card"><div class="option-head"><h3>Year range</h3><span>${cardLabel} · ${rs.songs} songs</span></div><div class="range-values"><b>${cfg.minYear}</b><b>${cfg.maxYear}</b></div><div class="range-wrap"><input type="range" data-range="min" min="${P.GAME_YEAR_MIN}" max="${P.GAME_YEAR_MAX}" value="${cfg.minYear}" aria-label="Earliest year"><input type="range" data-range="max" min="${P.GAME_YEAR_MIN}" max="${P.GAME_YEAR_MAX}" value="${cfg.maxYear}" aria-label="Latest year"></div>${rangeWarning?`<small class="range-warning">${esc(rangeWarning)}</small>`:''}</section>
         <section class="card option-card">
           <div class="option-head"><h3>3. Teams</h3><span>Turns rotate automatically</span></div>
           <div class="stepper"><button data-action="teams-minus">−</button><b>${cfg.teams}</b><button data-action="teams-plus">+</button></div>
@@ -475,10 +511,11 @@
     if(!providerReady()){musicModal=true;render();toast('Connect Spotify first, or switch to YouTube.');return}
     const report=modeReport(cfg.mode);
     if(report.selectable===false){toast(`${modeInfo(cfg.mode).name} is still being built. Choose a playable mode.`);return}
-    const settings={...cfg},virtualDeck=shuffle(virtualCardsForMode(cfg.mode));
+    const settings={...cfg},cards=virtualCardsForMode(cfg.mode);
+    const virtualDeck=report.repeatPolicy==='fixed'?shuffle([...cards.values()]):[];
     if(!rangeStats(cfg.mode).years.length){toast('No usable songs exist in the selected year range.');return}
-    if(cfg.playMode==='virtual'&&!virtualDeck.length){toast(`${modeInfo(cfg.mode).name} has no playable card years in this range.`);return}
-    match={active:true,id:`g${Date.now()}`,mode:cfg.mode,settings,phase:'between',round:0,turn:0,teams:Array.from({length:cfg.teams},(_,i)=>({name:`Team ${i+1}`,score:0,correct:0,wrong:0,bonusPoints:2,bonusYears:0,timeline:[],starterYear:null,starterCardId:null})),used:[],history:[],virtualDeck,virtualPos:0,current:null,placementResult:null,pendingSlot:null,error:null,steal:null};
+    if(cfg.playMode==='virtual'&&!cards.size){toast(`${modeInfo(cfg.mode).name} has no playable card years in this range.`);return}
+    match={active:true,id:`g${Date.now()}`,mode:cfg.mode,settings,phase:'between',round:0,turn:0,teams:Array.from({length:cfg.teams},(_,i)=>({name:`Team ${i+1}`,score:0,correct:0,wrong:0,bonusPoints:2,bonusYears:0,timeline:[],starterYear:null,starterCardId:null})),used:[],history:[],songWeighted:true,virtualDeck,virtualPos:0,current:null,placementResult:null,pendingSlot:null,error:null,steal:null};
     if(cfg.playMode==='virtual')ensureVirtualStarters();
     current=null;placementResult=null;pendingSlot=null;
     saveCfg();saveMatch();
@@ -514,7 +551,7 @@
     }
     if(phase==='guess'&&current){screen='guess';render();return}
     if(phase==='scanner'&&cfg.playMode==='physical'){screen='scanner';render();return}
-    if(['ready','countdown','youtube','playing','loading'].includes(phase)&&current){match.phase='ready';match.loadingCardId=null;saveMatch();screen='ready';render();return}
+    if(['ready','countdown','youtube','playing','loading'].includes(phase)&&current){match.phase='ready';match.loadingCardId=null;match.loadingSongKey=null;saveMatch();screen='ready';render();return}
     nextRound();
   }
 
@@ -528,7 +565,7 @@
     cancelCountdown();cancelYoutubeListening();prepareSeq++;
     current=null;pendingSlot=null;placementResult=null;runtimeError=null;playing=false;playNeedsTap=false;youtubeDownAt=0;
     E.destroyYouTube();
-    if(match){match.bonusAwarded=false;match.lastBonusYear=null;match.steal=null;match.skipReason=null;match.current=null;match.placementResult=null;match.pendingSlot=null;match.loadingCardId=null;match.error=null;match.phase='between'}
+    if(match){match.bonusAwarded=false;match.lastBonusYear=null;match.steal=null;match.skipReason=null;match.current=null;match.placementResult=null;match.pendingSlot=null;match.loadingCardId=null;match.loadingSongKey=null;match.error=null;match.phase='between'}
   }
 
   function showRoundError(err,context={}){
@@ -564,7 +601,8 @@
       }catch(err){if(seq===prepareSeq)showRoundError(err,{cardId,replacing:runtimeError?.replacing})}
       return
     }
-    clearRoundState();return prepareCard(cardId);
+    const key=match.loadingSongKey;
+    clearRoundState();match.loadingSongKey=key;return prepareCard(cardId);
   }
 
   function skipFailedCard(){
@@ -593,7 +631,8 @@
 
   async function prepareCard(cardId){
     if(!match)return;
-    const year=E.cardYear(cardId);
+    const virtual=cfg.playMode==='virtual'&&match.songWeighted;
+    const year=virtual?virtualYear(cardId):E.cardYear(cardId);
     if(!year||!P.yearInRange(year,selectedRange())){
       const message=`That card is outside the selected range (${selectedRange().minYear}–${selectedRange().maxYear}).`;
       if(match.phase==='loading')showRoundError(new E.AppError('MODE_YEAR_UNAVAILABLE',message),{cardId,year});
@@ -622,8 +661,9 @@
     for(let attempt=0;attempt<5;attempt++){
       let song=null;
       try{
-        song=await E.chooseSong(year,modeId(),excluded);
+        song=await E.chooseSong(year,modeId(),excluded,virtual&&attempt===0?match.loadingSongKey:null);
         if(seq!==prepareSeq)return;
+        if(virtual&&attempt>0){match.loadingSongKey=E.songUseKey(song);saveMatch()}
         const provider=E.getProvider(),resolved=await E.resolveSong(song,provider);
         if(seq!==prepareSeq)return;
         current={cardId,year,song,resolved,provider,mode:modeId()};
@@ -963,14 +1003,21 @@
     const keyOf=s=>E.songUseKey?.(s)||E.songKey(s),excluded=[...(match.used||[]),keyOf(current.song)];
     bonusBusy=true;render();
     try{
-      let drawn=null;const tried=new Set();
-      for(const cardId of shuffle(virtualCardsForMode(modeId()))){
-        const year=E.cardYear(cardId);if(tried.has(year))continue;tried.add(year);
-        try{const song=await E.chooseSong(year,modeId(),excluded);if(!excluded.includes(keyOf(song))){drawn={cardId,year,song};break}}
-        catch(err){if(!['NO_UNUSED_SONG','NO_SONG','MODE_YEAR_UNAVAILABLE'].includes(err?.code))throw err}
+      let drawn=null;
+      const cards=virtualCardsForMode(),ticket=drawTicket(cards,excluded);
+      if(ticket){
+        const {year,key}=ticket;
+        try{
+          const song=await E.chooseSong(year,modeId(),excluded,key);
+          if(!excluded.includes(keyOf(song)))drawn={cardId:cards.get(year),year,song};
+        }catch(err){if(!['NO_UNUSED_SONG','NO_SONG','MODE_YEAR_UNAVAILABLE'].includes(err?.code))throw err}
       }
       if(match!==owner||match.turn!==turn||prepareSeq!==seq)return;
       if(!drawn){toast('No unused bonus card is available in this range. Your points are unchanged.');return}
+      if(cfg.playMode==='virtual'&&modeReport().repeatPolicy==='fixed'&&match.songWeighted){
+        const index=match.virtualDeck.indexOf(drawn.cardId,match.virtualPos);
+        if(index>=0)match.virtualDeck.splice(index,1);
+      }
       team.bonusPoints=bonusBalance(team)-5;team.bonusYears=(Number(team.bonusYears)||0)+1;team.score++;
       team.timeline=[...(team.timeline||[]),drawn.year].sort((a,b)=>a-b);
       match.used=[...new Set([...(match.used||[]),keyOf(drawn.song)])];

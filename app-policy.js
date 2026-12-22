@@ -65,6 +65,34 @@
     return !!musicModal||NESTED_SCREENS.includes(String(screen));
   }
 
+  // One ticket per unused canonical recording. Physical card counts never enter
+  // this draw. Keep the history in match.used so Resume and bonus draws agree.
+  function virtualTickets(report,years,usedKeys=[]){
+    const used=new Map(usedKeys.map((key,index)=>[key,index])),heard=new Map(),artists=report.songArtists||{};
+    const tickets=[],seen=new Set();
+    let last=-1,previous;
+    for(const year of years){
+      const aliases=report.songLegacyKeys?.[year]||{};
+      for(const key of report.yearSongKeys?.[year]||[]){
+        if(seen.has(key))continue;
+        seen.add(key);
+        const artist=artists[key]||key;
+        const played=used.has(key)?key:aliases[key]?.find(alias=>used.has(alias));
+        if(played){
+          heard.set(artist,(heard.get(artist)||0)+1);
+          const pos=used.get(played);
+          if(pos>last){last=pos;previous=artist}
+        }else tickets.push({key,year,artist});
+      }
+    }
+    if(report.repeatPolicy==='fixed'||!heard.size)return tickets;
+    const others=tickets.filter(t=>t.artist!==previous);
+    const pool=others.length?others:tickets;
+    let min=Infinity;
+    for(const t of pool)min=Math.min(min,heard.get(t.artist)||0);
+    return pool.filter(t=>(heard.get(t.artist)||0)===min);
+  }
+
   function placementIsCorrect(years,slot,year){
     const ordered=[...(years||[])].map(Number).filter(Number.isFinite).sort((a,b)=>a-b);
     const position=Number(slot),answer=Number(year);
@@ -74,5 +102,5 @@
     return (left===null||left<=answer)&&(right===null||answer<=right);
   }
 
-  window.GSYAppPolicy={NESTED_SCREENS,SUPPORTED_CARD_DECKS,CARD_YEAR_MIN,CARD_YEAR_MAX,GAME_YEAR_MIN,GAME_YEAR_MAX,parseCardId,normalizeCardYear,normalizeYearRange,yearInRange,rangeStats,canRetryPreparationError,preparationErrorKind,shouldInterceptBack,placementIsCorrect};
+  window.GSYAppPolicy={NESTED_SCREENS,SUPPORTED_CARD_DECKS,CARD_YEAR_MIN,CARD_YEAR_MAX,GAME_YEAR_MIN,GAME_YEAR_MAX,parseCardId,normalizeCardYear,normalizeYearRange,yearInRange,rangeStats,virtualTickets,canRetryPreparationError,preparationErrorKind,shouldInterceptBack,placementIsCorrect};
 })();

@@ -79,7 +79,7 @@ for(let year=1950;year<=2022;year++){
   assert.ok((cat.modes.australian[year]||[]).length>=1,'Australian year '+year+' must be playable');
 }
 // The 884-song historical curation baseline has two subsequent required original-release additions.
-assert.equal(Object.values(cat.modes.greatest).flat().length,944);
+assert.equal(Object.values(cat.modes.greatest).flat().length,945,'Includes the Proclaimers 1988 depth replacement');
 assert.equal(Object.values(cat.modes.australian).flat().length,253);
 assert.equal(new Set(Object.values(cat.modes.australian).flat().map(s=>s.artist)).size,45);
 assert.equal(cat.modes.australian[2022].length,2,'2022 must be backfilled after the Troye Sivan correction');

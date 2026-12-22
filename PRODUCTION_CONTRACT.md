@@ -4,12 +4,12 @@ This file is the integration contract for the playable app. Candidate generators
 
 ## Runtime
 
-- Five declared modes: `greatest`, `australian`, `unexpected`, `number1_us`, and `number1_au`.
+- Six playable modes include `greatest`, `bangers`, `australian`, `unexpected`, `number1_us`, and `number1_au`.
 - `data/modes.json` is the authority for whether each mode is Ready, Beta, Preview, or Building; the setup screen must disclose that status and current year coverage.
 - Physical and virtual play use the same card-year and song-year rules.
 - A card year never falls back to a different year or mode.
 - Each match snapshots its 1950–2022 year range and configuration. Unsupported or out-of-range physical scans preserve the turn and restart scanning.
-- Unique-song modes refill eligible card IDs while unused songs remain, then end a depleted range with scores preserved. Fixed chart modes may repeat on deck rollover.
+- Virtual modes sample unused recordings across eligible years, prioritising least-heard artists. Each chart leader appears once per cycle. A depleted unique-song range ends with scores preserved.
 - Superseded playback requests must never pause, destroy or change a newer player.
 - Provider-wide failures stop on a recoverable error screen. They must not silently deal or scan additional cards.
 - A failed playback candidate may be replaced only by a different unused song from the same year.
@@ -51,7 +51,7 @@ The checked-in catalogue may contain every mode declared in `data/modes.json`. A
 - **Preview** — deliberately incomplete or sparse, with its coverage disclosed before play.
 - **Building** — present for catalogue work but not selectable in the app.
 
-Virtual play filters its card deck to years supported by the selected mode. Physical play reports an unsupported scanned year and never borrows a song from another mode or year.
+Virtual play filters its song pool to supported years in the selected range. Printed card counts and local scan corrections do not weight virtual songs. Physical play reports an unsupported scanned year and never borrows a song from another mode or year.
 
 - A mode promoted to Ready covers every year 1950–2022.
 - Greatest Hits has at least 12 distinct underlying songs per year and at least as many usable songs as physical cards for that year; fixed chart modes have exactly one evidenced year-end leader per year.

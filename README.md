@@ -14,7 +14,7 @@ See [AGENTS.md](AGENTS.md), [current status and roadmap](docs/STATUS_AND_ROADMAP
 - Two play styles: **Real cards** and **Virtual**
 - 1–6 teams
 - Adjustable 1950–2022 year range, saved with each match
-- Virtual decks refill while unused songs remain; exhausted ranges finish with scores preserved
+- Virtual draws continue until all eligible songs have been used. Exhausted ranges keep scores. Fixed chart modes reshuffle.
 - First to 10 cards or Unlimited
 - Spotify Premium playback or YouTube fallback
 - Browser/device Back unwinds nested game screens and modals; at a top-level screen it leaves the app normally
@@ -40,7 +40,9 @@ New games start each team with **2 bonus points**. Existing matches retain their
 
 ### Song selection fairness
 
-For unique-song modes, the app selects uniformly among eligible **lead artists**, then among that artist's unused songs in the required card year. Artists not yet heard in the match take priority; if the current year only has previously heard artists, it selects the least-repeated eligible artist. Same-song and cross-year repeats are not introduced. Fixed year-end #1 chart modes still play their defined leaders.
+Virtual play gives every eligible song one chance in the draw, independent of how many printed cards have its year. The four release modes prefer unheard lead artists and then least-heard acts, avoiding immediate repeats when possible. Songs are equally likely within that eligible group, so the first draw is uniform across recordings. A song stays out once used. The two fixed charts shuffle their eligible years once per cycle. A five-point bonus excludes used songs and the current track. Starter years follow the song distribution without consuming a song.
+
+Real cards keep the scanned year and any local correction. Within that year, sample an eligible lead artist uniformly and then one of their unused songs. A failed recording may be replaced only within its year. A pending virtual selection survives Resume by song ID.
 
 Run `node scripts/audit_playlist_quality.mjs` for artist concentration and the historical review reconciliation. `verification/playlist-curation-review.json` preserves issues found before v19; the canonical reviewed corrections and retirements reside in `verification/playlist-curation-2026-11-02.json` and `verification/playlist-retirements-2026-11-02.json`.
 
@@ -49,13 +51,13 @@ Run `node scripts/audit_playlist_quality.mjs` for artist concentration and the h
 | Mode | Status | Coverage | Meaning |
 | --- | --- | ---: | --- |
 | Greatest Hits | Beta | 73/73 years | All years selectable; canonical recording and pool-depth curation continues |
-| Bangers | Preview | Sparse | 103 hugely recognisable Australian-friendly group singalongs; eight earlier year/version conflicts held |
+| Bangers | Preview | 65/73 years | 310 group singalongs for Australian parties. Playback audition pending. |
 | Australian | Beta | 73/73 years | All years selectable; shallow pools and legacy evidence remain |
-| Unexpected Years | Preview | 40/73 years | Deliberately sparse one-song-per-covered-year preview |
+| Unexpected Years | Preview | 65/73 years | 200 songs with surprising release years |
 | #1 US | Beta | 73/73 years | One fixed US chart leader per chart year |
 | #1 Australia | Beta | 73/73 years | One fixed Australian chart leader per chart year |
 
-Coverage counts usable songs after the runtime filter. Catalogue v20 now contains 1,211 master song records across 1,646 active mode placements (including 103 Bangers memberships): 944 Greatest Hits (at least 12 per year), 253 Australian, 200 Unexpected Years, and 73 in each chart mode. Every stored active row is usable. A global identity/provider-ID regression check prevents the same master identity or provider recording ID from reappearing under multiple song records. Original cleanup records remain accounted for in the archive; the expansion ledger retains source recording metadata and withdrawn alias decisions. Run `node scripts/catalogue_summary.mjs` for runtime counts and `node scripts/song_database_report.mjs` for provider coverage.
+Coverage counts usable songs after the runtime filter. Catalogue v20 now contains 1,224 master song records across 1,854 active mode placements (including 310 Bangers memberships): 945 Greatest Hits (at least 12 per year), 253 Australian, 200 Unexpected Years, and 73 in each chart mode. Every stored active row is usable. A global identity/provider-ID regression check prevents the same master identity or provider recording ID from reappearing under multiple song records. Original cleanup records remain accounted for in the archive; the expansion ledger retains source recording metadata and withdrawn alias decisions. Run `node scripts/catalogue_summary.mjs` for runtime counts and `node scripts/song_database_report.mjs` for provider coverage.
 
 The pre-Bangers v20 database had externally observed release-year evidence for 936 masters, with 234 unresolved. The Bangers additions include new source-linked candidates and do not imply complete recording-level verification. The 2026-11-02 correction pass independently reviewed 13 erroneous canonical release dates, added 20 sourced masters, reused four masters in Australian, and archived three non-song entries without losing their original records. The latest sweep confirmed 40 previously unresolved master years without changing any answer year automatically. Legacy release evidence and exact playback-recording verification remain incomplete, so status stays Beta/Preview.
 
@@ -120,6 +122,12 @@ The existing catalogue still needs further human curation for canonical release-
 Run `node scripts/check.mjs` for the shared local/CI validation suite. GitHub Pages uses the same gate and publishes only the staged app assets, data and vendored libraries. A failed validation step prevents deployment. Research outputs and local browser logs are excluded from the deployed site.
 
 
-### Bangers V3 preview (15 November 2026)
+### Bangers V4 preview (23 December 2026)
 
-The V3 Australian singalong proposal has 110 headliners. The Bangers mode plays 102 sourced/reused canonical songs. Eight contested release years or recording variants remain held outside gameplay (`verification/bangers-v3-implementation.json`). The mode adds 40 source-linked master songs and reuses 62 existing canonical masters, preserving all five original modes. Original-release years, not later chart peaks/remasters, determine the game answer. Provider audio has not yet been independently auditioned. Bangers is **Preview** until that is complete. Real-card scans on unsupported years do not fall back; Virtual deals supported card years.
+All 103 prior songs remain. The [selection ledger](verification/bangers-v4.json) adds 194 existing masters and 13 new ones. It resolves six prior holds and corrects Toploader to 2000. Five shared Greatest Hits answers move to their original release years. The Proclaimers cover the freed 1988 slot. Fixed charts, Australian and Unexpected Years retain their entries. The first-release year of the chosen recording governs play. Take on Me targets the 1985 hit recording. Exact playback audio still needs review.
+
+The offline migration is `node scripts/migrations/apply-bangers-v4.mjs`. Check the master data and generated catalogue with `node scripts/check.mjs`.
+
+### Historical Bangers V3 preview (15 November 2026)
+
+The V3 Australian singalong proposal has 110 headliners. The original release played 102 sourced/reused canonical songs. Eight contested release years or recording variants were held outside gameplay (`verification/bangers-v3-implementation.json`). The mode adds 40 source-linked master songs and reuses 62 existing canonical masters, preserving all five original modes. Original-release years, not later chart peaks/remasters, determine the game answer. Provider audio has not yet been independently auditioned. Bangers is **Preview** until that is complete. Real-card scans on unsupported years do not fall back; Virtual deals supported card years.

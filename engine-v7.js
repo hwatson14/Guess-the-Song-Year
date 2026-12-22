@@ -157,6 +157,7 @@
       const songs=rawYears.flatMap(y=>buckets[String(y)]),usableSongs=years.flatMap(year=>pools[year]);
       const minPool=years.length?Math.min(...years.map(year=>pools[year].length)):0;
       const yearSongKeys=Object.fromEntries(years.map(year=>[year,pools[year].map(underlyingKey)]));
+      const songArtists=Object.fromEntries(usableSongs.map(song=>[underlyingKey(song),primaryArtist(song.artist)]));
       const songLegacyKeys=Object.fromEntries(years.map(year=>[year,Object.fromEntries(pools[year].map(song=>[underlyingKey(song),legacyIdentityKeys(song)]).filter(([,keys])=>keys.length))]));
       const canonical=!!songs.length&&songs.every(song=>song?.canonicalKey&&song?.musicbrainzId&&song?.yearEvidence==='MusicBrainz recording earliest first-release-date');
       const alternateLabels=songs.filter(song=>isAlternateTitle(song?.title)).length;
@@ -172,11 +173,11 @@
       const status=declaredStatus==='ready'&&!readyEligible?'beta':declaredStatus;
       const statusLabel=labels[status]||'In development';
       const statusNote=status!==declaredStatus?`Readiness checks are incomplete. ${info.statusNote||''}`.trim():info.statusNote||'';
-      reports[id]={id,status,statusLabel,coverage:years.length,totalYears:required.length,coverageLabel:`${years.length}/${required.length} years`,years,yearSongKeys,songLegacyKeys,songs:usableSongs.length,rawSongs:songs.length,rawCoverage:rawYears.length,minPool,canonical,alternateLabels,duplicatePlayback,duplicateCanonical,readyEligible,selectable:status!=='building'&&years.length>0,yearBasis:info.yearBasis||'release',repeatPolicy:info.repeatPolicy||'unique',statusNote};
+      reports[id]={id,status,statusLabel,coverage:years.length,totalYears:required.length,coverageLabel:`${years.length}/${required.length} years`,years,yearSongKeys,songLegacyKeys,songArtists,songs:usableSongs.length,rawSongs:songs.length,rawCoverage:rawYears.length,minPool,canonical,alternateLabels,duplicatePlayback,duplicateCanonical,readyEligible,selectable:status!=='building'&&years.length>0,yearBasis:info.yearBasis||'release',repeatPolicy:info.repeatPolicy||'unique',statusNote};
     }
     return reports;
   };
-  E.chooseSong=async function(year,modeId='greatest',usedKeys=[]){
+  E.chooseSong=async function(year,modeId='greatest',usedKeys=[],selectedKey=null){
     const info=E.MODES?.[modeId];
     if(!info||info.status==='building')throw new E.AppError('MODE_DISABLED','That music mode is not available.');
     const data=await E.loadCatalogue(),chartMode=info.yearBasis==='chart';
@@ -188,6 +189,9 @@
       return !legacyIdentityKeys(song).some(key=>used.has(key));
     });
     if(!available.length)throw new E.AppError('NO_UNUSED_SONG',`Every ${year} song in ${info.name} has already been used. Scan or deal a new card.`);
-    return {...chooseDiverseSong(available,data,usedKeys)};
+    // Honour a virtual song draw only if it still belongs to this usable year.
+    // Scans and provider replacements keep the original within-year chooser.
+    const selected=selectedKey&&available.find(song=>underlyingKey(song)===selectedKey);
+    return {...(selected||chooseDiverseSong(available,data,usedKeys))};
   };
 })();
