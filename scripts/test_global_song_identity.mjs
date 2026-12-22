@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 const db=JSON.parse(fs.readFileSync('data/song-database.json','utf8'));
-const releaseModes=new Set(['greatest','australian','unexpected']);
+const releaseModes=new Set(['greatest','australian','unexpected','bangers']);
 const providers=['spotify','youtube'];
 
 const removedIds=[

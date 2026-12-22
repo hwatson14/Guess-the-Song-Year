@@ -21,7 +21,7 @@ const manifest={modes:{
 const flush=()=>new Promise(resolve=>setImmediate(resolve));
 async function make(cfg=config){
   const E=catalogueEngine(data,manifest),store=new Map(),scheduled=[],messages=[];
-  E.cardYear=id=>({1:2000,2:2001,3:1999}[id]||null);
+  E.baseCardYear=E.cardYear=id=>({1:2000,2:2001,3:1999}[id]||null);
   E.getProvider=()=> 'youtube';E.isSpotifyConnected=()=>false;E.getSpotifyDevice=()=> '';
   E.resolveSong=async song=>({videoId:'fake-video',song});E.songKey=E.songUseKey;
   E.pauseYouTube=()=>{};E.destroyYouTube=()=>{};

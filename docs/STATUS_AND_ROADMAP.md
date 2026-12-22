@@ -1,6 +1,10 @@
 # Status and Roadmap
 
-_Reviewed: 2026-11-04_
+_Catalogue and selection reviewed 23 December 2026_
+
+### 2026-12-23 Bangers and virtual selection
+
+310 Bangers span 65 years. Shared masters preserve original recording years. Virtual draws use one ticket per eligible song, with artist diversity and a separate fixed chart cycle. Physical scans continue using the card year. See [Bangers v4](../verification/bangers-v4.json) for holds and release decisions.
 
 ### 2026-11-04 Greatest Hits v20
 
@@ -16,13 +20,14 @@ PR #31 supplied the v19 catalogue; the original 13-item review queue in this fea
 
 ## Current status
 
-Catalogue v20 is a working multi-mode product backed by normalized JSON source and a deterministic compiler. `data/song-database.json` is the reviewable source; `scripts/song_database.mjs` compiles it into the browser-facing `data/catalogue.json`. The current source contains 1,170 master song records and 1,543 active mode placements.
+Catalogue v20 is a working multi-mode product backed by normalized JSON source and a deterministic compiler. `data/song-database.json` is the reviewable source; `scripts/song_database.mjs` compiles it into the browser-facing `data/catalogue.json`. The current source contains 1,224 master song records and 1,854 active mode placements.
 
 | Area | Status | Current truth |
 |---|---|---|
 | Core gameplay | Stable | Real cards and Virtual play; 1–6 teams; First to 10 or Unlimited; Resume and Back handling |
 | Year range | Implemented | Generic min/max selector, persisted in config/match state; physical out-of-range scans are rejected |
-| Greatest Hits | Beta | 73/73 years; 944 songs; at least 12 per year |
+| Greatest Hits | Beta | 73/73 years; 945 songs, at least 12 per year |
+| Bangers | Preview | 310 songs across 65 years. Playback audition pending |
 | Australian | Beta | 73/73 years; 253 songs, 45 artist-credit labels; legacy evidence and shallow pools remain |
 | Unexpected Years | Preview | 65/73 years; 200 unique songs; expanded with 160 reviewed, evidence-gated existing masters |
 | #1 US | Beta | 73/73 fixed chart leaders |
@@ -32,9 +37,9 @@ Catalogue v20 is a working multi-mode product backed by normalized JSON source a
 | TV & Movie Themes | Building | Deterministic union of Movie Themes + TV Themes, inheriting each source work's answer year |
 | Remix: Original Year | Building | Hear an explicitly reviewed remix; answer with the canonical original song release year |
 | One Hit Wonders | Building | Release-year mode over canonical master songs; curation/eligibility evidence still required |
-| Canonical source | Working v20 | 1,170 immutable master identities shared across memberships |
-| Release evidence | Improved | 936 masters externally observed; 234 unresolved |
-| Provider links | Partially reviewed | Spotify: 651 linked masters / 4 verified preferred tracks. YouTube: 431 linked / 0 verified preferred tracks |
+| Canonical source | Working v20 | 1,224 immutable master identities shared across memberships |
+| Release evidence | Improved | 998 masters externally observed, 226 unresolved |
+| Provider links | Partially reviewed | Spotify: 654 linked masters / 4 verified preferred tracks. YouTube: 432 linked / 0 verified preferred tracks |
 | Spotify runtime identity | Hardened | Static, cached and searched tracks use the same title + strong lead-artist identity gate; non-404 API failures propagate |
 | Compiler | Working | Offline deterministic JSON compiler from `data/song-database.json` |
 | SQLite | Future option | Useful as a rebuilt query/validation workspace, not required or authoritative |
